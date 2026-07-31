@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shreshta Pagidimarry — Photographs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+html, body { margin: 0; padding: 0; overflow-anchor: none; background: oklch(17% 0.004 80); color: oklch(94% 0.004 80); font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: oklch(94% 0.004 80); text-decoration: none; }
+a:hover { color: oklch(100% 0 0); }
+::selection { background: oklch(72% 0.11 70 / 0.35); }
+input, textarea, button { font-family: inherit; }
+input::placeholder, textarea::placeholder { color: oklch(94% 0.004 80 / 0.35); }
+@keyframes vfade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</helmet>
+
+<nav style="position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; justify-content: space-between; align-items: baseline; padding: 22px 5vw; transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); transform: translateY({{ navY }});">
+  <a href="#" onClick="{{ goHome }}" aria-label="Shreshta Pagidimarry — home" style="font-family: 'Cormorant Garamond', serif; font-size: 23px; font-weight: 500; letter-spacing: 0.14em; text-shadow: 0 0 24px rgba(0,0,0,0.35);" style-focus="outline: 2px solid oklch(72% 0.11 70); outline-offset: 4px;">SP</a>
+  <div style="display: flex; gap: 30px; flex-wrap: wrap;">
+    <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="5">
+      <a href="#" onClick="{{ l.go }}" style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; opacity: {{ l.op }}; transition: opacity 0.3s; text-shadow: 0 0 18px rgba(0,0,0,0.35);" style-hover="opacity: 1;" style-focus="outline: 2px solid oklch(72% 0.11 70); outline-offset: 4px;">{{ l.label }}</a>
+    </sc-for>
+  </div>
+</nav>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <header style="position: relative; height: 100vh; min-height: 560px; overflow: hidden; opacity: {{ viewOp }}; transition: opacity 0.28s ease;">
+    {{ heroImg }}
+    <div style="position: absolute; top: 0; left: 0; right: 0; height: 140px; background: linear-gradient(rgba(0,0,0,0.32), transparent); pointer-events: none;"></div>
+    <div style="position: absolute; left: 5vw; bottom: 7vh;">
+      <p style="margin: 0; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(255,255,255,0.92); text-shadow: 0 1px 20px rgba(0,0,0,0.4);">Portraits &nbsp;·&nbsp; Events &nbsp;·&nbsp; Automotive</p>
+    </div>
+    <div style="position: absolute; right: 5vw; bottom: 6vh; display: flex; align-items: center; gap: 14px; background: rgba(0,0,0,0.28); padding: 8px 12px; backdrop-filter: blur(6px);">
+      <button onClick="{{ heroPrev }}" aria-label="Previous hero image" style="background: none; border: 0; color: rgba(255,255,255,0.85); font-size: 20px; font-weight: 200; line-height: 1; cursor: pointer; padding: 4px 6px; transition: opacity 0.3s;" style-hover="opacity: 0.7;" style-focus="outline: 2px solid oklch(72% 0.11 70); outline-offset: 2px;">‹</button>
+      {{ heroThumbStrip }}
+      <button onClick="{{ heroNext }}" aria-label="Next hero image" style="background: none; border: 0; color: rgba(255,255,255,0.85); font-size: 20px; font-weight: 200; line-height: 1; cursor: pointer; padding: 4px 6px; transition: opacity 0.3s;" style-hover="opacity: 0.7;" style-focus="outline: 2px solid oklch(72% 0.11 70); outline-offset: 2px;">›</button>
+    </div>
+  </header>
+</sc-if>
+
+<main style="max-width: 1560px; margin: 0 auto; padding: 0 5vw 4rem; opacity: {{ viewOp }}; transition: opacity 0.28s ease;">
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <p style="padding: 9rem 0 6rem; margin: 0; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.5; text-align: center;">Selected Work</p>
+  </sc-if>
+  <sc-if value="{{ isCollection }}" hint-placeholder-val="{{ false }}">
+    <div style="padding: 11rem 0 7rem;">
+      <p style="margin: 0; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.5;">Collection</p>
+      <h1 style="font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(46px, 6vw, 88px); line-height: 1.05; margin: 0.18em 0 0.3em;">{{ pageTitle }}</h1>
+      <p style="margin: 0; max-width: 46ch; font-size: 15px; line-height: 1.6; opacity: 0.6;">{{ pageMeta }}</p>
+      <div style="position: relative; width: 100vw; margin: 4.5rem calc(50% - 50vw) 0; height: 88vh; min-height: 560px; overflow: hidden; background: rgba(255,255,255,0.03);">
+        {{ collHero }}
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 140px; background: linear-gradient(rgba(0,0,0,0.32), transparent); pointer-events: none;"></div>
+        <div style="position: absolute; right: 5vw; bottom: 6vh; display: flex; align-items: center; gap: 14px; background: rgba(0,0,0,0.28); padding: 8px 12px; backdrop-filter: blur(6px);">
+          <button onClick="{{ collPrev }}" aria-label="Previous collection image" style="background: none; border: 0; color: rgba(255,255,255,0.85); font-size: 20px; font-weight: 200; line-height: 1; cursor: pointer; padding: 4px 6px; transition: opacity 0.3s;" style-hover="opacity: 0.7;" style-focus="outline: 2px solid oklch(72% 0.11 70); outline-offset: 2px;">‹</button>
+          {{ collThumbStrip }}
+          <button onClick="{{ collNext }}" aria-label="Next collection image" style="background: none; border: 0; color: rgba(255,255,255,0.85); font-size: 20px; font-weight: 200; line-height: 1; cursor: pointer; padding: 4px 6px; transition: opacity 0.3s;" style-hover="opacity: 0.7;" style-focus="outline: 2px solid oklch(72% 0.11 70); outline-offset: 2px;">›</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <div data-gallery-track style="width: 100%;">
+  <sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
+    <sc-if value="{{ r.isHead }}" hint-placeholder-val="{{ false }}">
+      <div data-reveal="1" style="padding: 5rem 0 5rem; max-width: 54ch;">
+        <p style="margin: 0; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.5;">Story</p>
+        <h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(34px, 4vw, 58px); line-height: 1.1; margin: 0.22em 0 0.3em;">{{ r.title }}</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; opacity: 0.6;">{{ r.meta }}</p>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ r.isFull }}" hint-placeholder-val="{{ false }}">
+      <div data-reveal="1" style="width: 100vw; margin: 0 calc(50% - 50vw) 5rem;">
+        <figure style="margin: 0;">
+          <button onClick="{{ r.img.open }}" aria-label="{{ r.img.view }}" style="display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in;" style-focus="outline: 2px solid oklch(72% 0.11 70); outline-offset: -4px;">
+            <img src="{{ r.img.src }}" alt="{{ r.img.alt }}" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: {{ r.img.ar }}; background: rgba(255,255,255,0.04); transition: filter 0.4s;" style-hover="filter: brightness(1.06);">
+          </button>
+          <figcaption style="margin: 14px 5vw 0; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.45; display: {{ capDisplay }};">{{ r.img.cap }}</figcaption>
+        </figure>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ r.isRow }}" hint-placeholder-val="{{ false }}">
+      <div data-reveal="1" style="display: flex; gap: 16px; margin-bottom: 16px;">
+        <sc-for list="{{ r.imgs }}" as="im" hint-placeholder-count="3">
+          <figure style="margin: 0; width: {{ im.w }}px; flex: 0 0 auto;">
+            <button onClick="{{ im.open }}" aria-label="{{ im.view }}" style="display: block; width: 100%; height: {{ im.h }}px; padding: 0; border: 0; background: none; cursor: zoom-in; overflow: hidden;" style-focus="outline: 2px solid oklch(72% 0.11 70); outline-offset: 4px;">
+              <img src="{{ im.src }}" alt="{{ im.alt }}" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover; background: rgba(255,255,255,0.04); transition: filter 0.4s;" style-hover="filter: brightness(1.06);">
+            </button>
+            <figcaption style="margin: 10px 0 0; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.45; display: {{ capDisplay }};">{{ im.cap }}</figcaption>
+          </figure>
+        </sc-for>
+      </div>
+    </sc-if>
+  </sc-for>
+  </div>
+
+  <sc-if value="{{ isCollection }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 2rem 0 4rem; flex-wrap: wrap; gap: 20px;">
+      <a href="#" onClick="{{ prevGo }}" style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.55; transition: opacity 0.3s;" style-hover="opacity: 1;" style-focus="outline: 2px solid oklch(72% 0.11 70); outline-offset: 4px;">← {{ prevLabel }}</a>
+      <a href="#" onClick="{{ nextGo }}" style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.55; transition: opacity 0.3s;" style-hover="opacity: 1;" style-focus="outline: 2px solid oklch(72% 0.11 70); outline-offset: 4px;">{{ nextLabel }} →</a>
+    </div>
+  </sc-if>
+</main>
+
+<footer style="margin-top: 4rem; padding: 7rem 5vw 3rem; border-top: 1px solid rgba(255,255,255,0.08);">
+  <div style="max-width: 1560px; margin: 0 auto; display: flex; justify-content: space-between; gap: 8vw 10vw; flex-wrap: wrap;">
+    <div style="flex: 0 1 340px;">
+      <img src="web/White.png" alt="Shreshta Pagidimarry monogram" style="display: block; width: 210px; height: auto; opacity: 0.92;">
+      <p style="margin: 2.2rem 0 0; font-size: 13px; line-height: 1.7; opacity: 0.55; max-width: 34ch;">Portrait, event and automotive photographs.</p>
+    </div>
+    <div style="flex: 1 1 380px; max-width: 460px;">
+      <p style="margin: 0 0 2rem; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.5;">Contact</p>
+      <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ sendMessage }}" style="display: flex; flex-direction: column; gap: 22px;">
+          <input type="email" required placeholder="Your email" aria-label="Your email" style="width: 100%; box-sizing: border-box; background: none; border: 0; border-bottom: 1px solid rgba(255,255,255,0.18); padding: 12px 0; color: inherit; font-size: 14px; outline: none; border-radius: 0; transition: border-color 0.3s;" style-focus="border-bottom-color: oklch(72% 0.11 70);">
+          <textarea required placeholder="A short message" aria-label="Message" rows="4" style="width: 100%; box-sizing: border-box; background: none; border: 0; border-bottom: 1px solid rgba(255,255,255,0.18); padding: 12px 0; color: inherit; font-size: 14px; line-height: 1.6; outline: none; resize: vertical; border-radius: 0; transition: border-color 0.3s;" style-focus="border-bottom-color: oklch(72% 0.11 70);"></textarea>
+          <div>
+            <button type="submit" style="background: none; border: 1px solid rgba(255,255,255,0.25); color: inherit; padding: 13px 34px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: border-color 0.3s;" style-hover="border-color: rgba(255,255,255,0.65);" style-focus="outline: 2px solid oklch(72% 0.11 70); outline-offset: 3px;">Send</button>
+          </div>
+        </form>
+      </sc-if>
+      <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-style: italic; opacity: 0.85;">Thank you — your message is on its way.</p>
+      </sc-if>
+    </div>
+  </div>
+  <p style="max-width: 1560px; margin: 6rem auto 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.35;">© 2026 Shreshta Pagidimarry — All photographs</p>
+</footer>
+
+<sc-if value="{{ viewerOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-modal="true" aria-label="Photograph viewer" onTouchStart="{{ vTouchStart }}" onTouchEnd="{{ vTouchEnd }}" style="position: fixed; inset: 0; z-index: 100; background: oklch(17% 0.004 80); display: flex; align-items: center; justify-content: center; animation: vfade 0.3s ease;">
+    {{ viewerImg }}
+    <button onClick="{{ vPrev }}" aria-label="Previous photograph" style="position: absolute; z-index: 1; left: 0; top: 0; bottom: 0; width: 14vw; min-width: 64px; background: none; border: 0; color: inherit; font-size: 30px; font-weight: 200; opacity: 0.4; cursor: pointer; text-align: left; padding-left: 3vw; transition: opacity 0.3s;" style-hover="opacity: 0.9;" style-focus="outline: 2px solid oklch(72% 0.11 70); outline-offset: -4px;">‹</button>
+    <button onClick="{{ vNext }}" aria-label="Next photograph" style="position: absolute; z-index: 1; right: 0; top: 0; bottom: 0; width: 14vw; min-width: 64px; background: none; border: 0; color: inherit; font-size: 30px; font-weight: 200; opacity: 0.4; cursor: pointer; text-align: right; padding-right: 3vw; transition: opacity 0.3s;" style-hover="opacity: 0.9;" style-focus="outline: 2px solid oklch(72% 0.11 70); outline-offset: -4px;">›</button>
+    <button onClick="{{ vClose }}" aria-label="Close viewer" style="position: absolute; z-index: 2; top: 20px; right: 4vw; background: none; border: 0; color: inherit; font-size: 26px; line-height: 1; opacity: 0.6; cursor: pointer; padding: 12px; transition: opacity 0.3s;" style-hover="opacity: 1;" style-focus="outline: 2px solid oklch(72% 0.11 70); outline-offset: 2px;">×</button>
+    <p style="position: absolute; left: 5vw; bottom: 3.5vh; margin: 0; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.55;">{{ vCap }}</p>
+    <p style="position: absolute; right: 5vw; bottom: 3.5vh; margin: 0; font-size: 11px; letter-spacing: 0.18em; opacity: 0.45;">{{ vCount }}</p>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;hero&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;Slow crossfade&quot;, &quot;options&quot;: [&quot;Slow crossfade&quot;, &quot;Golden hour portrait&quot;, &quot;Ferrari interior&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Hero&quot;}, &quot;captions&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Gallery&quot;}}">
+function justifyRows(items, containerW, gap, targetH) {
+  const rows = [];
+  let row = [], arSum = 0;
+  const finalize = (rowItems, arSum, h) => rowItems.map(entry => ({ ...entry.it.img, w: Math.max(1, Math.round(entry.ar * h)), h: Math.round(h) }));
+  for (const it of items) {
+    const ar = it.img.w / it.img.h;
+    row.push({ it, ar });
+    arSum += ar;
+    const widthAtTarget = arSum * targetH + gap * (row.length - 1);
+    if (widthAtTarget >= containerW) {
+      const h = Math.max(60, (containerW - gap * (row.length - 1)) / arSum);
+      rows.push(finalize(row, arSum, h));
+      row = []; arSum = 0;
+    }
+  }
+  let leftoverRatio = 1;
+  if (row.length) {
+    const naturalW = arSum * targetH + gap * (row.length - 1);
+    if (naturalW < containerW) {
+      leftoverRatio = naturalW / containerW;
+      rows.push(finalize(row, arSum, targetH));
+    } else {
+      const h = Math.max(60, (containerW - gap * (row.length - 1)) / arSum);
+      rows.push(finalize(row, arSum, h));
+    }
+  }
+  return { rows, leftoverRatio };
+}
+
+// A single targetH greedily splits a segment into rows, but the trailing remainder
+// of that split can land as a small handful of photos stranded far short of the
+// full row width (the exact "narrow image, huge blank margin" problem). Since the
+// row boundaries shift as targetH changes, search nearby row-heights and keep
+// whichever produces the most fully filled trailing row for this exact set of photos.
+function packSegment(items, containerW, gap, baseTargetH) {
+  if (!items.length) return [];
+  let best = null;
+  for (let scale = 0.55; scale <= 1.65; scale += 0.05) {
+    const th = Math.max(50, baseTargetH * scale);
+    const { rows, leftoverRatio } = justifyRows(items, containerW, gap, th);
+    if (!best || leftoverRatio > best.leftoverRatio) best = { rows, leftoverRatio };
+    if (leftoverRatio >= 0.98) break;
+  }
+  return best.rows;
+}
+
+class Component extends DCLogic {
+  state = { view: 'home', viewer: null, hideNav: false, sent: false };
+
+  data() {
+    if (this._d) return this._d;
+    const B = 'web';
+    // id: [folder, w, h, caption]
+    const raw = {
+      1746:['Cars',6240,4160,'Shelby GT500'],1793:['Cars',6240,4160,'Ferrari, interior'],1798:['Cars',6240,4160,'Carbon and orange'],1809:['Cars',6240,4160,'Through the glass'],1815:['Cars',6240,4160,'Lamborghini, interior'],1823:['Cars',6240,4160,'Corvette C8, cockpit'],1829:['Cars',6240,4160,'After the rain'],1854:['Cars',6240,4160,'Glass study'],1860:['Cars',6240,4160,'Aventador'],1876:['Cars',6240,4160,'Doors up'],1939:['Cars',6240,4160,'Mustang, cockpit'],
+      1018:['Events',4160,6240,'The couple'],1041:['Events',4160,6240,'Face to face'],1058:['Events',3880,5820,'Under the sequins'],1072:['Events',6240,4160,'The set'],1103:['Events',6240,4160,'Three generations'],1157:['Events',6240,4160,'A quiet moment'],1330:['Events',6240,4160,'At ease'],
+      2226:['Events',5399,4160,'Arrival'],2071:['Events',6240,4160,'The altar'],2101:['Events',6240,4160,'Om'],8616:['Events',6240,4160,'A new home'],8622:['Events',6240,4160,'Together'],8632:['Events',4160,6240,'Ganesha'],8633:['Events',6240,4160,'Side by side'],8645:['Events',6240,4160,'Held'],7981:['Events',6240,4160,'Blessings'],9197:['Events',6240,4160,'Little one'],9398:['Events',6240,4160,'Family'],
+      3192:['Portraits',4160,6240,'In the leaves'],3314:['Portraits',4160,6240,'Miles'],4413:['Portraits',4416,2944,'Sepia study'],4445:['Portraits',3120,2080,'The dock'],4939:['Portraits',6240,4160,'Autumn red'],4997:['Portraits',6240,4160,'Golden hour'],5029:['Portraits',4160,6240,'Study in silver'],5069:['Portraits',4160,6240,'Field, evening'],5102:['Portraits',4160,6240,'The graduate'],5123:['Portraits',6240,4160,'Tall grass'],5213:['Portraits',4160,6240,'Blue gown'],5266:['Portraits',4160,6240,'In white'],5301:['Portraits',4160,6240,'Cap toss'],7616:['Portraits',2944,4416,'Last light'],7804:['Portraits',4416,2944,'Laughter'],7818:['Portraits',2944,4416,'Standing still'],7825:['Portraits',4416,2944,'A small heart']
+    };
+    const imgs = {};
+    for (const id in raw) {
+      const [f, w, h, cap] = raw[id];
+      imgs[id] = { src: `${B}/${f}/_DSF${id}.jpg`, w, h, ar: `${w} / ${h}`, cap, alt: cap + ' — photograph by Shreshta Pagidimarry' };
+    }
+    // Flat editorial order per view. A bare id is a grid photo; ['full', id] breaks out edge-to-edge;
+    // ['head', title, meta] is a story caption. Row grouping/sizing is computed dynamically at render time
+    // from each photo's real aspect ratio and the live container width — nothing here is a layout width.
+    const seqs = {
+      home: [7616, 1793, 8645, 8632, ['full', 1157], 3192, 5213, 4445, 7825, 1860, 7818],
+      portraits: [3192, 4939, 3314, 4445, 4413, ['full', 4997], 5069, 5102, 5123, 5213, 5301, 5266, 7616, 7804, 5029, 7825, 7818],
+      events: [
+        ['head', 'The Baby Shower', 'A celebration in pastel — an afternoon of balloons, sequins and three generations of family.'],
+        1018, 1072, 1103, 1041, ['full', 1157], 1330, 1058,
+        ['head', 'Griha Pravesh', 'A housewarming ceremony — marigolds at the door, blessings at the altar, a family’s first day home.'],
+        2226, 8616, 8632, ['full', 2071], 2101, 8633, 7981, 8622, 8645, 9197, ['full', 9398]
+      ],
+      automotive: [1746, 1793, 1809, ['full', 1798], 1815, 1823, 1854, 1829, ['full', 1860], 1876, 1939]
+    };
+    const views = {};
+    for (const v in seqs) {
+      const flat = [];
+      const items = seqs[v].map(tok => {
+        if (Array.isArray(tok) && tok[0] === 'head') return { kind: 'head', title: tok[1], meta: tok[2] };
+        const id = Array.isArray(tok) ? tok[1] : tok;
+        const kind = Array.isArray(tok) ? 'full' : 'img';
+        const idx = flat.length;
+        const im = imgs[id];
+        flat.push(im);
+        return { kind, img: { ...im, view: 'View photograph: ' + im.cap, open: () => this.setState({ viewer: { view: v, i: idx } }) } };
+      });
+      views[v] = { items, flat };
+    }
+    this._d = { imgs, views };
+    return this._d;
+  }
+
+  buildRows(items, containerW) {
+    const gap = 16;
+    const targetH = containerW < 640 ? 240 : containerW < 1100 ? 340 : 420;
+    const rows = [];
+    let buf = [];
+    const flush = () => {
+      if (!buf.length) return;
+      packSegment(buf, containerW, gap, targetH).forEach(imgs => rows.push({ isRow: true, imgs }));
+      buf = [];
+    };
+    items.forEach(item => {
+      if (item.kind === 'img') { buf.push(item); return; }
+      flush();
+      if (item.kind === 'head') rows.push({ isHead: true, title: item.title, meta: item.meta });
+      if (item.kind === 'full') rows.push({ isFull: true, img: item.img });
+    });
+    flush();
+    return rows;
+  }
+
+  _estimateGalleryW() {
+    if (typeof window === 'undefined') return 1200;
+    const vw = window.innerWidth;
+    const padded = vw - Math.round(vw * 0.05) * 2;
+    return Math.max(280, Math.min(1560, padded));
+  }
+
+  measureGallery() {
+    const track = document.querySelector('[data-gallery-track]');
+    if (!track) return;
+    const w = Math.round(track.getBoundingClientRect().width);
+    if (w && Math.abs((this.state.galleryW || 0) - w) > 2) this.setState({ galleryW: w });
+  }
+
+  go(view) { return e => { if (e) e.preventDefault();
+    const swap = () => this.setState({ view, viewer: null }, () => { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; requestAnimationFrame(() => { this.setState({ fading: false }); this.initReveals(); this.measureGallery(); }); });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return swap();
+    this.setState({ fading: true });
+    clearTimeout(this._ft);
+    this._ft = setTimeout(swap, 280);
+  }; }
+
+  renderVals() {
+    const d = this.data();
+    const v = this.state.view;
+    const cur = d.views[v];
+    const heroSet = [
+      [d.imgs[4997], 'Golden hour — a portrait in warm evening light', '50% 38%'],
+      [d.imgs[1157], 'A quiet moment between the couple', '50% 42%'],
+      [d.imgs[1793], 'Ferrari interior in low light', '50% 50%'],
+      [d.imgs[5123], 'A graduate in tall grass at dusk', '50% 35%'],
+      [d.imgs[8645], 'Held — two hands in traditional dress', '50% 45%'],
+      [d.imgs[1860], 'Lamborghini Aventador, front detail', '50% 55%'],
+      [d.imgs[4445], 'A couple on the dock at sunset', '50% 50%']
+    ];
+    const heroMap = { 'Golden hour portrait': [heroSet[0]], 'Ferrari interior': [heroSet[2]], 'Slow crossfade': heroSet };
+    const heroImgs = heroMap[this.props.hero ?? 'Slow crossfade'] || heroSet;
+    const mod = (n, m) => ((n % m) + m) % m;
+    const hi = mod(this.state.heroIdx || 0, heroImgs.length);
+    const collSets = {
+      portraits: [[d.imgs[4997], '50% 38%'], [d.imgs[5123], '50% 35%'], [d.imgs[4939], '50% 40%'], [d.imgs[4445], '50% 50%'], [d.imgs[7804], '50% 40%']],
+      events: [[d.imgs[1157], '50% 42%'], [d.imgs[1103], '50% 40%'], [d.imgs[2071], '50% 55%'], [d.imgs[8633], '50% 40%'], [d.imgs[9398], '50% 45%']],
+      automotive: [[d.imgs[1793], '50% 50%'], [d.imgs[1860], '50% 55%'], [d.imgs[1798], '50% 50%'], [d.imgs[1876], '50% 50%'], [d.imgs[1829], '50% 50%']]
+    };
+    const cset = collSets[v];
+    const ci = cset ? mod(this.state.heroIdx || 0, cset.length) : 0;
+    const meta = {
+      portraits: ['Portraits', 'Environmental portraiture — individual sessions in natural light, from golden-hour fields to black-and-white studies.'],
+      events: ['Events', 'Two stories, photographed as they unfolded.'],
+      automotive: ['Automotive', 'A study of machines — surfaces, cockpits and light.']
+    };
+    const order = ['portraits', 'events', 'automotive'];
+    const oi = order.indexOf(v);
+    const prev = order[(oi + 2) % 3], next = order[(oi + 1) % 3];
+    const goContact = e => { e.preventDefault(); window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); };
+    const vw = this.state.viewer;
+    const list = vw ? d.views[vw.view].flat : [];
+    const vi = vw ? vw.i : 0;
+    const vim = list[vi];
+    return {
+      isHome: v === 'home', isCollection: v !== 'home',
+      viewOp: this.state.fading ? '0' : '1',
+      navY: this.state.hideNav ? '-110%' : '0',
+      navLinks: [
+        { label: 'Work', go: this.go('home'), op: v === 'home' ? '1' : '0.55' },
+        { label: 'Portraits', go: this.go('portraits'), op: v === 'portraits' ? '1' : '0.55' },
+        { label: 'Events', go: this.go('events'), op: v === 'events' ? '1' : '0.55' },
+        { label: 'Automotive', go: this.go('automotive'), op: v === 'automotive' ? '1' : '0.55' },
+        { label: 'Contact', go: goContact, op: '0.55' }
+      ],
+      goHome: this.go('home'),
+      heroImg: React.createElement('div', { style: { position: 'absolute', inset: 0 } },
+        heroImgs.map((h, i) => React.createElement('img', { key: h[0].src, src: h[0].src, alt: i === hi ? h[1] : '', 'aria-hidden': i === hi ? undefined : 'true', style: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: h[2], opacity: i === hi ? 1 : 0, transition: 'opacity 2s ease' } }))),
+      heroThumbStrip: React.createElement('div', { style: { display: 'flex', gap: '8px' } },
+        heroImgs.map((h, i) => React.createElement('button', {
+          key: h[0].src, 'aria-label': 'Show hero image ' + (i + 1),
+          onClick: () => { this.setState({ heroIdx: i }); this.startHeroCycle(); },
+          style: { padding: 0, border: i === hi ? '1px solid rgba(255,255,255,0.9)' : '1px solid rgba(255,255,255,0.15)', background: 'none', cursor: 'pointer', opacity: i === hi ? 1 : 0.5, transition: 'opacity 0.3s, border-color 0.3s' }
+        }, React.createElement('img', { src: h[0].src, alt: '', style: { display: 'block', width: 'min(52px, 4vw)', height: 'auto', aspectRatio: '3 / 2', objectFit: 'cover' } })))),
+      heroPrev: () => { this.setState({ heroIdx: hi - 1 }); this.startHeroCycle(); },
+      heroNext: () => { this.setState({ heroIdx: hi + 1 }); this.startHeroCycle(); },
+      collHero: cset ? React.createElement('div', { style: { position: 'absolute', inset: 0 } },
+        cset.map((h, i) => React.createElement('img', { key: h[0].src, src: h[0].src, alt: i === ci ? h[0].alt : '', 'aria-hidden': i === ci ? undefined : 'true', style: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: h[1], opacity: i === ci ? 1 : 0, transition: 'opacity 2s ease' } }))) : null,
+      collThumbStrip: cset ? React.createElement('div', { style: { display: 'flex', gap: '8px' } },
+        cset.map((h, i) => React.createElement('button', {
+          key: h[0].src, 'aria-label': 'Show collection image ' + (i + 1),
+          onClick: () => { this.setState({ heroIdx: i }); this.startHeroCycle(); },
+          style: { padding: 0, border: i === ci ? '1px solid rgba(255,255,255,0.9)' : '1px solid rgba(255,255,255,0.15)', background: 'none', cursor: 'pointer', opacity: i === ci ? 1 : 0.5, transition: 'opacity 0.3s, border-color 0.3s' }
+        }, React.createElement('img', { src: h[0].src, alt: '', style: { display: 'block', width: 'min(52px, 4vw)', height: 'auto', aspectRatio: '3 / 2', objectFit: 'cover' } })))) : null,
+      collPrev: () => { this.setState({ heroIdx: ci - 1 }); this.startHeroCycle(); },
+      collNext: () => { this.setState({ heroIdx: ci + 1 }); this.startHeroCycle(); },
+      viewerImg: vim ? React.createElement('img', { src: vim.src, alt: vim.alt, style: { maxWidth: '90vw', maxHeight: '82vh', width: 'auto', height: 'auto', display: 'block' } }) : null,
+      pageTitle: meta[v] ? meta[v][0] : '', pageMeta: meta[v] ? meta[v][1] : '',
+      prevLabel: meta[prev] ? meta[prev][0] : '', nextLabel: meta[next] ? meta[next][0] : '',
+      prevGo: this.go(prev), nextGo: this.go(next),
+      rows: this.buildRows(cur.items, this.state.galleryW || this._estimateGalleryW()),
+      capDisplay: (this.props.captions ?? true) ? 'block' : 'none',
+      sent: this.state.sent, notSent: !this.state.sent,
+      sendMessage: e => { e.preventDefault(); this.setState({ sent: true }); },
+      viewerOpen: !!vw,
+      vSrc: vim ? vim.src : '', vAlt: vim ? vim.alt : '', vCap: vim ? vim.cap : '',
+      vCount: vw ? `${vi + 1} / ${list.length}` : '',
+      vClose: () => this.setState({ viewer: null }),
+      vNext: () => this.step(1), vPrev: () => this.step(-1),
+      vTouchStart: e => { const t = e.touches[0]; this._tx = t.clientX; this._ty = t.clientY; },
+      vTouchEnd: e => {
+        const t = e.changedTouches[0]; const dx = t.clientX - this._tx, dy = t.clientY - this._ty;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) this.step(dx < 0 ? 1 : -1);
+        else if (dy > 80) this.setState({ viewer: null });
+      }
+    };
+  }
+
+  step(dir) {
+    const vw = this.state.viewer;
+    if (!vw) return;
+    const n = this.data().views[vw.view].flat.length;
+    this.setState({ viewer: { view: vw.view, i: (vw.i + dir + n) % n } });
+  }
+
+  componentDidMount() {
+    this._kd = e => {
+      if (!this.state.viewer) return;
+      if (e.key === 'Escape') this.setState({ viewer: null });
+      else if (e.key === 'ArrowRight') this.step(1);
+      else if (e.key === 'ArrowLeft') this.step(-1);
+    };
+    document.addEventListener('keydown', this._kd);
+    this._lastY = 0;
+    this._sc = () => {
+      const y = window.scrollY;
+      const hide = y > this._lastY && y > 320;
+      if (hide !== this.state.hideNav) this.setState({ hideNav: hide });
+      this._lastY = y;
+    };
+    window.addEventListener('scroll', this._sc, { passive: true });
+    this._rz = () => this.measureGallery();
+    window.addEventListener('resize', this._rz, { passive: true });
+    this.measureGallery();
+    this.startHeroCycle();
+    this.initReveals();
+  }
+
+  startHeroCycle() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    clearInterval(this._ht);
+    this._ht = setInterval(() => {
+      if (document.hidden || this.state.viewer) return;
+      this.setState({ heroIdx: (this.state.heroIdx || 0) + 1 });
+    }, 7000);
+  }
+
+  componentWillUnmount() {
+    document.removeEventListener('keydown', this._kd);
+    window.removeEventListener('scroll', this._sc);
+    window.removeEventListener('resize', this._rz);
+    clearInterval(this._ht);
+    clearTimeout(this._ft);
+    if (this._io) this._io.disconnect();
+  }
+
+  componentDidUpdate(pp, ps) {
+    document.body.style.overflow = this.state.viewer ? 'hidden' : '';
+  }
+
+  initReveals() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) return;
+    if (!this._io) this._io = new IntersectionObserver(es => {
+      es.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.style.opacity = '1';
+          en.target.style.transform = 'translateY(0)';
+          this._io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('[data-reveal]').forEach(el => {
+      if (el.dataset.rv) return;
+      el.dataset.rv = '1';
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(14px)';
+      el.style.transition = 'opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1)';
+      this._io.observe(el);
+    });
+  }
+}
+</script>
+</body>
+</html>
